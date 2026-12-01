@@ -1,0 +1,30 @@
+# --- Credentials & secrets: never commit ---
+.df-credentials.json
+*.json.key
+*service_account*.json
+*-credentials*.json
+secrets/
+credentials/
+.env
+.env.*
+!.env.example
+
+# --- Local Dataform / Node files ---
+node_modules/
+.dataform/
+package-lock.json
+
+# --- Python (for the later sync/ job) ---
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# --- Editor / OS ---
+.DS_Store
+.vscode/
+.idea/
+
+# --- Local scratch output ---
+*.log
+tmp/

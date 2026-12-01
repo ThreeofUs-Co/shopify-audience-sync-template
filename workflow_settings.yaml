@@ -1,0 +1,13 @@
+# Dataform project settings.
+# The project lives at the repo root so Dataform's GitHub connection finds it.
+# Folders Dataform doesn't use (e.g. the later sync/ job) are ignored by it.
+dataformCoreVersion: 3.0.20
+defaultProject: your-gcp-project
+defaultLocation: europe-west2
+defaultDataset: demo_staging
+defaultAssertionDataset: demo_assertions
+
+# Which client this run is for. Client settings live in includes/clients.js.
+# In Google Cloud, each client gets its own release configuration that overrides this.
+vars:
+  client: demo
