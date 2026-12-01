@@ -1,0 +1,12 @@
+# Google Ads Customer Match settings for an example client (`demo`). Copy this file for each client.
+
+client: demo
+google_ads_customer_id: "YOUR_GOOGLE_ADS_CUSTOMER_ID"   # 10 digits, no dashes
+google_ads_credentials_secret: google-ads-oauth-credentials   # Secret Manager secret
+
+bq_project: your-gcp-project
+audiences_dataset: demo_audiences
+table: aud_all_customers
+
+user_list_name: sync_demo_all_customers
+login_customer_id: "YOUR_MCC_ID"   # manager account, or the same ID if you have no MCC

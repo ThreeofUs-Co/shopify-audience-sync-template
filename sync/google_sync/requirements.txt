@@ -1,0 +1,6 @@
+google-ads==35.1.0
+google-cloud-bigquery==3.47.0
+google-cloud-secret-manager==2.32.0
+google-auth==2.63.1
+requests==2.34.2
+pyyaml==6.0.2
