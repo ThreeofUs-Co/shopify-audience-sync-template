@@ -1,0 +1,73 @@
+# Meta sync settings for an example client (`demo`). Copy this file for each client.
+# Each audience: BigQuery table -> Meta custom audience (ID, name, label).
+# To add an audience: see SETUP.md ("Meta sync: add an audience").
+
+client: demo
+ad_account_id: "YOUR_AD_ACCOUNT_ID"   # numbers only, no act_ prefix
+graph_api_version: v27.0
+meta_token_secret: meta-token   # Secret Manager secret (system user token)
+
+bq_project: your-gcp-project
+audiences_dataset: demo_audiences      # read only
+log_table: your-gcp-project.demo_sync.meta_sync_log
+timezone: Europe/London
+
+batch_size: 10000        # rows per upload request (Meta's maximum)
+max_shrink_pct: 50       # stop the whole sync if any audience shrank more than this since the last sync
+
+# Safety: the sync only ever touches audiences whose Meta name starts with this prefix,
+# and never touches the IDs below (existing hand-made lists in the account).
+audience_name_prefix: sync_demo_
+protected_audience_ids:
+  - "EXISTING_AUDIENCE_ID"   # lists you made by hand that the sync must never touch
+
+# label: Meta `audience_labels` value. Leave empty for "Other audiences" (no API value exists).
+audiences:
+  - key: value_seed
+    table: aud_value_seed
+    meta_audience_id: ""   # filled in after running create_audiences.py
+    name: sync_demo_value_seed
+    label: GENERAL_CUSTOMERS
+    value_based: true          # sends value_gbp as LOOKALIKE_VALUE
+
+  - key: high_value
+    table: aud_high_value
+    meta_audience_id: ""   # filled in after running create_audiences.py
+    name: sync_demo_high_value
+    label: HIGH_VALUE_CUSTOMERS
+
+  - key: low_value
+    table: aud_low_value
+    meta_audience_id: ""   # filled in after running create_audiences.py
+    name: sync_demo_low_value
+    label: LOW_VALUE_CUSTOMERS
+
+  - key: at_risk
+    table: aud_at_risk
+    meta_audience_id: ""   # filled in after running create_audiences.py
+    name: sync_demo_at_risk
+    label: AT_RISK
+
+  - key: disengaged
+    table: aud_disengaged
+    meta_audience_id: ""   # filled in after running create_audiences.py
+    name: sync_demo_disengaged
+    label: DISENGAGED
+
+  - key: subscribers_never_purchased
+    table: aud_subscribers_never_purchased
+    meta_audience_id: ""   # filled in after running create_audiences.py
+    name: sync_demo_subscribers_never_purchased
+    label: ENGAGED_USERS       # "Other engaged users" in the Engaged audiences group
+
+  - key: q4_shoppers
+    table: aud_q4_shoppers
+    meta_audience_id: ""   # filled in after running create_audiences.py
+    name: sync_demo_q4_shoppers
+    label: ""                  # Other audiences
+
+  - key: all_customers
+    table: aud_all_customers
+    meta_audience_id: ""   # filled in after running create_audiences.py
+    name: sync_demo_all_customers
+    label: GENERAL_CUSTOMERS
